@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { company, products, stats, whyUs, process } from "@/lib/data";
-import { LogoMark } from "@/components/Logo";
 import { Reveal } from "@/components/Reveal";
 import {
   SectionHeading,
@@ -15,7 +14,6 @@ import {
   TruckIcon,
   PhoneIcon,
   CheckIcon,
-  SparkleIcon,
 } from "@/components/Icons";
 
 const whyIcons = [TagIcon, ShieldIcon, BoxIcon, TruckIcon];
@@ -49,23 +47,6 @@ export default function HomePage() {
               <Link href="/contact" className="btn btn--outline-light">
                 Get Wholesale Pricing
               </Link>
-            </div>
-          </div>
-
-          <div className="hero__showcase">
-            <div className="hero__card">
-              <LogoMark className="mark-big" />
-              <p className="hero__card__name">{company.name}</p>
-              <div className="gold-line" />
-              <p>{company.tagline.toUpperCase()}</p>
-            </div>
-            <div className="hero__chip hero__chip--1">
-              <SparkleIcon />
-              50+ Fabric Varieties
-            </div>
-            <div className="hero__chip hero__chip--2">
-              <TruckIcon />
-              Pan-India Delivery
             </div>
           </div>
         </div>
