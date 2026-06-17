@@ -104,7 +104,7 @@ export function ProductCard({
       className="product-card"
       id={withAnchor ? product.slug : undefined}
     >
-      <ProductImage type={product.icon} />
+      <ProductImage product={product} />
       <h3>{product.title}</h3>
       <p>{product.blurb}</p>
       <div className="product-card__tags">

@@ -54,6 +54,8 @@ export type Product = {
   title: string;
   blurb: string;
   tags: string[];
+  /** Remote image URL (hotlinked — not self-hosted, per request). */
+  image: string;
   icon:
     | "cotton"
     | "suiting"
@@ -72,6 +74,8 @@ export const products: Product[] = [
     blurb:
       "Pure and blended cotton in plain, printed and woven finishes — breathable, durable and ideal for everyday garments and uniforms.",
     tags: ["Pure Cotton", "Cotton Blends", "Cambric", "Voile"],
+    image:
+      "https://www.poundametre.com/cdn/shop/articles/ChatGPT_Image_Jan_10_2026_09_17_55_AM.png?v=1768036738&width=1600",
     icon: "cotton",
   },
   {
@@ -80,6 +84,8 @@ export const products: Product[] = [
     blurb:
       "Polyester-viscose, wool and blended suiting with a refined fall — engineered for trousers, suits and formalwear at scale.",
     tags: ["PV Suiting", "Wool Blends", "Trouser Fabric"],
+    image:
+      "https://images.clericitessuto.it/w:1620/h:1080/q:90/f:best/https://shop.newtess.com/comceptw/img/suiting-fabrics-img-8281.jpg",
     icon: "suiting",
   },
   {
@@ -88,6 +94,8 @@ export const products: Product[] = [
     blurb:
       "Crisp cotton and polyester shirting in solids, yarn-dyed stripes and checks — smooth hand-feel with lasting colour.",
     tags: ["Cotton Shirting", "Yarn-Dyed", "Polyester Shirting"],
+    image:
+      "https://d1fufvy4xao6k9.cloudfront.net/images/blog/posts/2023/09/hockerty_shirt_fabrics_9f1c9b0f_f76c_4687_9760_529f411bcd14.jpg",
     icon: "shirting",
   },
   {
@@ -96,6 +104,8 @@ export const products: Product[] = [
     blurb:
       "Economical PV and PC fabrics in bulk-ready rolls — the workhorse materials for high-volume garment production.",
     tags: ["PV Fabric", "PC Fabric", "Bulk Rolls"],
+    image:
+      "https://cdn.merchize.com/wp-content/uploads/2024/01/cotton-polyester-blend.jpg",
     icon: "polyester",
   },
   {
@@ -104,6 +114,8 @@ export const products: Product[] = [
     blurb:
       "Heavyweight denim and cotton twills for jeans, jackets and workwear — consistent shade, weight and finish.",
     tags: ["Denim", "Cotton Twill", "Workwear"],
+    image:
+      "https://long-john.nl/wp-content/uploads/2025/04/brokentwill-broken-twill-longjohn-long-john-denimfabric-jeansfabric-fabric-blue-rigid-unwashed-zigzag-herringbone-wrangler-western-cowboy-2.jpg",
     icon: "denim",
   },
   {
@@ -112,6 +124,8 @@ export const products: Product[] = [
     blurb:
       "Printed, jacquard and decorative fabrics for ethnic, fashion and home décor — the range that adds finish to any collection.",
     tags: ["Printed", "Jacquard", "Decorative"],
+    image:
+      "https://tapiexport.com/wp-content/uploads/2023/05/2162-2-600x600.jpg",
     icon: "designer",
   },
 ];
