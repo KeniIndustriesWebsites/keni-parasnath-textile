@@ -134,6 +134,37 @@ p {
   color: var(--navy-900);
 }
 
+/* ---------- Focus visibility (keyboard a11y) ---------- */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.bg-navy :where(a, button, [tabindex]):focus-visible,
+.page-hero :where(a, button, [tabindex]):focus-visible,
+.hero :where(a, button, [tabindex]):focus-visible,
+.footer :where(a, button, [tabindex]):focus-visible,
+.stats :where(a, button, [tabindex]):focus-visible {
+  outline-color: var(--gold-300);
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  background: var(--navy-900);
+  color: var(--white);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 var(--r-md) 0;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.skip-link:focus {
+  left: 0;
+}
+
 /* ---------- Layout helpers ---------- */
 .container {
   width: 100%;
@@ -309,10 +340,17 @@ p {
   color: var(--gold-400);
   flex-shrink: 0;
 }
-.topbar__gst {
-  color: var(--gold-300);
-  font-weight: 500;
-  letter-spacing: 0.04em;
+.topbar__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: rgba(248, 245, 238, 0.82);
+}
+.topbar__meta svg {
+  width: 15px;
+  height: 15px;
+  color: var(--gold-400);
+  flex-shrink: 0;
 }
 
 /* ---------- Header / Nav ---------- */
@@ -368,7 +406,7 @@ p {
   font-size: 0.62rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--slate-2);
+  color: var(--slate);
   margin-top: 3px;
   font-weight: 500;
 }
@@ -535,9 +573,18 @@ p {
 }
 .hero__card p {
   text-align: center;
-  color: rgba(248, 245, 238, 0.7);
+  color: rgba(248, 245, 238, 0.88);
   font-size: 0.85rem;
   letter-spacing: 0.05em;
+}
+.hero__card__name {
+  font-family: var(--font-head);
+  color: var(--white);
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 0.3rem;
+  line-height: 1.15;
 }
 .hero__card .gold-line {
   width: 50px;
@@ -653,7 +700,10 @@ p {
   color: var(--white);
   font-family: var(--font-head);
   font-size: 1.7rem;
+  font-weight: 700;
   line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 0;
 }
 
 /* ---------- Feature list ---------- */
@@ -729,6 +779,39 @@ p {
 }
 .product-card:hover::before {
   transform: scaleX(1);
+}
+.product-card__image {
+  margin: -2rem -1.8rem 1.5rem;
+  line-height: 0;
+  border-bottom: 3px solid var(--gold-400);
+}
+.product-card__image svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.product-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--navy-800);
+  transition: color 0.25s var(--ease), gap 0.25s var(--ease);
+}
+.product-card__cta svg {
+  width: 16px;
+  height: 16px;
+  color: var(--gold-500);
+  transition: transform 0.25s var(--ease);
+}
+.product-card__cta:hover {
+  color: var(--gold-500);
+  gap: 0.65rem;
+}
+.product-card__cta:hover svg {
+  transform: translateX(2px);
 }
 .product-card__icon {
   width: 64px;
@@ -827,12 +910,13 @@ p {
   margin-bottom: 0.8rem;
   display: block;
 }
-.step h4 {
+.step h3 {
   color: var(--navy-800);
   margin-bottom: 0.4rem;
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 1.08rem;
+  line-height: 1.3;
 }
 .step p {
   font-size: 0.9rem;
@@ -1044,8 +1128,20 @@ p {
 }
 .map-wrap iframe {
   width: 100%;
-  height: 380px;
+  height: 100%;
   border: 0;
+}
+/* On the contact page the map fills the details column height so there's
+   no empty gap below it. */
+.contact-map {
+  display: flex;
+}
+.contact-map .map-wrap {
+  flex: 1 1 auto;
+  min-height: 460px;
+}
+.contact-map .map-wrap iframe {
+  min-height: 460px;
 }
 
 /* ---------- Footer ---------- */
@@ -1125,11 +1221,16 @@ p {
   color: var(--gold-300);
 }
 
-/* ---------- Reveal animations ---------- */
+/* ---------- Reveal animations (progressive enhancement) ----------
+   Content is visible by default. The hidden "pre-animation" state only
+   applies once JS adds .reveal--js, so no-JS / failed-hydration users
+   still see everything. */
 .reveal {
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.reveal--js:not(.in) {
   opacity: 0;
   transform: translateY(28px);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
 }
 .reveal.in {
   opacity: 1;
@@ -1179,7 +1280,7 @@ p {
     order: 0;
   }
   .product-grid,
-  .value-grid {
+  .contact-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .process-grid {
@@ -1188,12 +1289,18 @@ p {
   .stats__grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .stat:nth-child(2) {
+  .stat {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .stat:nth-child(2n) {
     border-right: none;
   }
-  .stat:nth-child(1),
-  .stat:nth-child(2) {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  .stat:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+  /* Showcase becomes a centered card here — detach the chips to avoid clipping */
+  .hero__chip {
+    display: none;
   }
   .footer__top {
     grid-template-columns: 1fr 1fr;
@@ -1204,7 +1311,7 @@ p {
 }
 
 @media (max-width: 768px) {
-  .topbar__gst {
+  .topbar__meta {
     display: none;
   }
   .menu,
@@ -1260,9 +1367,6 @@ p {
   .footer__bottom {
     flex-direction: column;
     text-align: center;
-  }
-  .hero__chip {
-    display: none;
   }
   .hero__cta {
     width: 100%;

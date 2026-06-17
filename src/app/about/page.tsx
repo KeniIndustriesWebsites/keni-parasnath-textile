@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { company, stats, values, whyUs } from "@/lib/data";
+import { company, stats, values, whyUs, canonical } from "@/lib/data";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading, CtaBand, PageHero } from "@/components/ui";
-import { CheckIcon, TagIcon, ShieldIcon, BoxIcon, TruckIcon } from "@/components/Icons";
+import { TagIcon, ShieldIcon, BoxIcon, TruckIcon } from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "About Us",
   description: `Learn about ${company.name} — a fabric wholesaler and trader in Vishwas Nagar, Shahdara, Delhi, supplying quality fabrics at fair wholesale rates.`,
+  alternates: { canonical: canonical("/about") },
 };
 
 const whyIcons = [TagIcon, ShieldIcon, BoxIcon, TruckIcon];
@@ -43,22 +44,14 @@ export default function AboutPage() {
                 finish — roll after roll, order after order — at rates that stay
                 fair and transparent.
               </p>
-              <div className="feature" style={{ marginTop: "1rem" }}>
-                <span className="feature__icon">
-                  <CheckIcon />
-                </span>
-                <p style={{ color: "var(--navy-800)", fontWeight: 500, margin: 0 }}>
-                  GST-registered business · {company.gstin}
-                </p>
-              </div>
             </div>
           </div>
           <Reveal className="split__media">
             <div className="media-card">
               <span className="media-card__label">Our Promise</span>
-              <h3 className="media-card__title">
+              <h2 className="media-card__title">
                 Quality fabric, honest rates, and a partnership you can rely on.
-              </h3>
+              </h2>
             </div>
           </Reveal>
         </div>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { company, nav } from "@/lib/data";
 import { LogoMark } from "@/components/Logo";
 import { PhoneIcon } from "@/components/Icons";
@@ -11,6 +11,9 @@ export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
+  const toggleRef = useRef<HTMLButtonElement | null>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -32,6 +35,26 @@ export function Header() {
     };
   }, [open]);
 
+  // Focus management: move focus into the menu on open, back to the toggle on close.
+  useEffect(() => {
+    if (open) {
+      firstLinkRef.current?.focus();
+    }
+  }, [open]);
+
+  // Close on Escape and return focus to the toggle button.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <header className={`header${scrolled ? " scrolled" : ""}`}>
       <div className="container nav">
@@ -47,11 +70,16 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className={`menu${open ? " mobile-open" : ""}`} aria-label="Primary">
-          {nav.map((item) => (
+        <nav
+          id="primary-menu"
+          className={`menu${open ? " mobile-open" : ""}`}
+          aria-label="Primary"
+        >
+          {nav.map((item, i) => (
             <Link
               key={item.href}
               href={item.href}
+              ref={i === 0 ? firstLinkRef : undefined}
               className={pathname === item.href ? "active" : ""}
             >
               {item.label}
@@ -65,9 +93,11 @@ export function Header() {
             Call to Order
           </a>
           <button
+            ref={toggleRef}
             className={`nav-toggle${open ? " open" : ""}`}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-controls="primary-menu"
             onClick={() => setOpen((v) => !v)}
           >
             <span />

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Product } from "@/lib/data";
-import { productIcons, ArrowRightIcon } from "@/components/Icons";
+import { ArrowRightIcon } from "@/components/Icons";
+import { ProductImage } from "@/components/ProductImage";
 import { Reveal } from "@/components/Reveal";
 
 export function SectionHeading({
@@ -91,13 +92,19 @@ export function CtaBand({
   );
 }
 
-export function ProductCard({ product }: { product: Product }) {
-  const Icon = productIcons[product.icon];
+export function ProductCard({
+  product,
+  withAnchor = false,
+}: {
+  product: Product;
+  withAnchor?: boolean;
+}) {
   return (
-    <article className="product-card">
-      <div className="product-card__icon">
-        <Icon />
-      </div>
+    <article
+      className="product-card"
+      id={withAnchor ? product.slug : undefined}
+    >
+      <ProductImage type={product.icon} />
       <h3>{product.title}</h3>
       <p>{product.blurb}</p>
       <div className="product-card__tags">
@@ -107,6 +114,10 @@ export function ProductCard({ product }: { product: Product }) {
           </span>
         ))}
       </div>
+      <Link href="/contact" className="product-card__cta">
+        Enquire / Get Quote
+        <ArrowRightIcon />
+      </Link>
     </article>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { company } from "@/lib/data";
+import { company, canonical } from "@/lib/data";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading, PageHero } from "@/components/ui";
 import {
@@ -13,6 +13,7 @@ import {
 export const metadata: Metadata = {
   title: "Contact Us",
   description: `Contact ${company.name} — fabric wholesaler in Vishwas Nagar, Shahdara, Delhi. Call ${company.phones[0].display} or email ${company.email}.`,
+  alternates: { canonical: canonical("/contact") },
 };
 
 export default function ContactPage() {
@@ -30,6 +31,13 @@ export default function ContactPage() {
       {/* Contact cards */}
       <section className="section">
         <div className="container">
+          <SectionHeading
+            center
+            eyebrow="Reach Us Directly"
+            title="Call, email or visit our showroom"
+            lead="Pick whichever is easiest — we respond quickly and are always happy to send fabric samples."
+          />
+
           <div className="contact-grid">
             <Reveal>
               <div className="contact-card">
@@ -144,8 +152,8 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <Reveal delay={2} className="split__media">
-              <div className="map-wrap" style={{ height: "100%", minHeight: 420 }}>
+            <Reveal delay={2} className="split__media contact-map">
+              <div className="map-wrap">
                 <iframe
                   src={mapSrc}
                   title={`Map showing ${company.name} location`}
@@ -159,17 +167,17 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* GST strip */}
+      {/* Reassurance band (no form) */}
       <section className="section--tight bg-navy">
         <div className="container center">
           <Reveal>
-            <span className="eyebrow">Verified Business</span>
+            <span className="eyebrow">Why Source From Us</span>
             <h2 style={{ color: "#fff", marginBottom: "0.6rem" }}>
-              GST-Registered Wholesaler
+              Trusted fabric wholesaler · Bulk orders welcome
             </h2>
             <p style={{ color: "rgba(248,245,238,0.8)" }}>
-              {company.name} · GSTIN:{" "}
-              <strong style={{ color: "#e6c659" }}>{company.gstin}</strong>
+              Honest wholesale pricing, quality-checked stock, and reliable
+              pan-India delivery — for manufacturers, tailors and retailers.
             </p>
           </Reveal>
         </div>

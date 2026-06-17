@@ -55,7 +55,7 @@ export default function HomePage() {
           <div className="hero__showcase">
             <div className="hero__card">
               <LogoMark className="mark-big" />
-              <h3>{company.name}</h3>
+              <p className="hero__card__name">{company.name}</p>
               <div className="gold-line" />
               <p>{company.tagline.toUpperCase()}</p>
             </div>
@@ -91,9 +91,9 @@ export default function HomePage() {
           <Reveal className="split__media">
             <div className="media-card">
               <span className="media-card__label">Since the first bolt</span>
-              <h3 className="media-card__title">
+              <h2 className="media-card__title">
                 A fabric house built on trust, fair rates and consistent quality.
-              </h3>
+              </h2>
             </div>
           </Reveal>
           <div>
@@ -110,7 +110,7 @@ export default function HomePage() {
                 "Trusted by manufacturers & retailers",
               ].map((line) => (
                 <div key={line} className="feature" style={{ alignItems: "center" }}>
-                  <span className="feature__icon" style={{ width: 40, height: 40 }}>
+                  <span className="feature__icon">
                     <CheckIcon />
                   </span>
                   <p style={{ color: "var(--navy-800)", fontWeight: 500, margin: 0 }}>
@@ -194,7 +194,7 @@ export default function HomePage() {
           <div className="process-grid">
             {process.map((s) => (
               <Reveal as="article" key={s.title} className="step">
-                <h4>{s.title}</h4>
+                <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </Reveal>
             ))}

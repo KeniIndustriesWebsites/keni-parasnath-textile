@@ -1,20 +1,29 @@
 // Central source of truth for all company info & site content.
 // Edit values here once — every page and component picks them up.
 
+/** Canonical production origin. Used for metadata, JSON-LD, sitemap & robots. */
+export const siteUrl = "https://parasnath-textile.vercel.app";
+
 export const company = {
   name: "Parasnath Textile",
   shortName: "Parasnath",
   tagline: "Engaged in Fabric Whole Selling",
   description:
     "Parasnath Textile is a trusted fabric wholesaler and trader based in Shahdara, North East Delhi. We supply premium cotton, suiting, shirting, polyester blends, denim and designer fabrics to manufacturers, tailors and retailers across India at honest wholesale rates.",
-  gstin: "07BBVPJ4502R1ZY",
   address: {
     line1: "29/107, Vishwas Nagar, Shahdara",
-    line2: "North East Delhi — 110032",
-    full: "29/107, Vishwas Nagar, Shahdara, North East Delhi — 110032",
+    line2: "North East Delhi - 110032",
+    full: "29/107, Vishwas Nagar, Shahdara, North East Delhi - 110032",
     city: "Delhi",
     state: "Delhi",
+    streetAddress: "29/107, Vishwas Nagar, Shahdara",
+    locality: "Vishwas Nagar, Shahdara",
+    region: "Delhi",
+    postalCode: "110032",
+    country: "IN",
   },
+  geo: { latitude: 28.6701, longitude: 77.2863 },
+  openingHours: "Mo-Sa 10:00-20:00",
   phones: [
     { display: "+91 80764 35441", href: "tel:+918076435441" },
     { display: "+91 97794 06272", href: "tel:+919779406272" },
@@ -173,3 +182,54 @@ export const testimonials = [
     role: "East Delhi",
   },
 ];
+
+/** Absolute canonical URL for a given path. */
+export function canonical(path: string): string {
+  return `${siteUrl}${path}`;
+}
+
+/** schema.org LocalBusiness structured data (rendered as JSON-LD in layout). */
+export function localBusinessJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": ["LocalBusiness", "Store", "WholesaleStore"],
+    "@id": `${siteUrl}/#business`,
+    name: company.name,
+    description: company.description,
+    url: siteUrl,
+    telephone: company.phones[0].href.replace("tel:", ""),
+    email: company.email,
+    image: `${siteUrl}/opengraph-image`,
+    priceRange: "$$",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: company.address.streetAddress,
+      addressLocality: company.address.locality,
+      addressRegion: company.address.region,
+      postalCode: company.address.postalCode,
+      addressCountry: company.address.country,
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: company.geo.latitude,
+      longitude: company.geo.longitude,
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "10:00",
+        closes: "20:00",
+      },
+    ],
+    areaServed: { "@type": "Country", name: "India" },
+    makesOffer: products.map((p) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Product",
+        name: p.title,
+        category: "Fabric",
+      },
+    })),
+  };
+}

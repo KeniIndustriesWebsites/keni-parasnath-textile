@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { company, products, process } from "@/lib/data";
+import { company, products, process, canonical } from "@/lib/data";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading, CtaBand, PageHero, ProductCard } from "@/components/ui";
 import { CheckIcon } from "@/components/Icons";
@@ -7,6 +7,7 @@ import { CheckIcon } from "@/components/Icons";
 export const metadata: Metadata = {
   title: "Products — Wholesale Fabrics",
   description: `Explore ${company.name}'s wholesale fabric range: cotton, suiting, shirting, polyester blends, denim, twills and fancy designer fabrics — available in bulk.`,
+  alternates: { canonical: canonical("/products") },
 };
 
 export default function ProductsPage() {
@@ -22,10 +23,16 @@ export default function ProductsPage() {
       {/* Catalogue */}
       <section className="section">
         <div className="container">
+          <SectionHeading
+            center
+            eyebrow="Full Catalogue"
+            title="Browse our wholesale fabric range"
+            lead="Each variety is available in bulk quantities. Tap a fabric to enquire — we'll share samples and our best wholesale rate."
+          />
           <div className="product-grid">
             {products.map((p, i) => (
               <Reveal key={p.slug} delay={((i % 3) + 1) as 1 | 2 | 3}>
-                <ProductCard product={p} />
+                <ProductCard product={p} withAnchor />
               </Reveal>
             ))}
           </div>
@@ -38,9 +45,9 @@ export default function ProductsPage() {
           <Reveal className="split__media">
             <div className="media-card">
               <span className="media-card__label">Wholesale Ready</span>
-              <h3 className="media-card__title">
+              <h2 className="media-card__title">
                 Bulk orders, custom quantities, and dependable stock — all year round.
-              </h3>
+              </h2>
             </div>
           </Reveal>
           <div>
@@ -57,7 +64,7 @@ export default function ProductsPage() {
                 "Reliable dispatch across India",
               ].map((line) => (
                 <div key={line} className="feature" style={{ alignItems: "center" }}>
-                  <span className="feature__icon" style={{ width: 40, height: 40 }}>
+                  <span className="feature__icon">
                     <CheckIcon />
                   </span>
                   <p style={{ color: "var(--navy-800)", fontWeight: 500, margin: 0 }}>
@@ -82,7 +89,7 @@ export default function ProductsPage() {
           <div className="process-grid">
             {process.map((s) => (
               <Reveal as="article" key={s.title} className="step">
-                <h4>{s.title}</h4>
+                <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </Reveal>
             ))}

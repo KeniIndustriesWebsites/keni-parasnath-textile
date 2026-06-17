@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { company, nav, products } from "@/lib/data";
 import { LogoMark } from "@/components/Logo";
+import { Year } from "@/components/Year";
 import { MailIcon, PhoneIcon, PinIcon, ClockIcon } from "@/components/Icons";
 
 export function Footer() {
-  const year = new Date().getFullYear();
-
   return (
     <footer className="footer">
       <div className="container">
@@ -42,7 +41,7 @@ export function Footer() {
             <h4>Fabrics</h4>
             <div className="footer__links">
               {products.slice(0, 5).map((p) => (
-                <Link key={p.slug} href="/products">
+                <Link key={p.slug} href={`/products#${p.slug}`}>
                   {p.title}
                 </Link>
               ))}
@@ -77,11 +76,9 @@ export function Footer() {
 
         <div className="footer__bottom">
           <span>
-            © {year} {company.name}. All rights reserved.
+            © <Year /> {company.name}. All rights reserved.
           </span>
-          <span>
-            GSTIN: <strong style={{ color: "#e6c659" }}>{company.gstin}</strong> · North East Delhi, India
-          </span>
+          <span>{company.address.full}</span>
         </div>
       </div>
     </footer>

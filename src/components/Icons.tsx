@@ -2,13 +2,15 @@ import type { SVGProps } from "react";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
-const base = {
+const base: SVGProps<SVGSVGElement> = {
   fill: "none",
   stroke: "currentColor",
   strokeWidth: 1.7,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
   viewBox: "0 0 24 24",
+  "aria-hidden": true,
+  focusable: false,
 };
 
 export function PhoneIcon(p: IconProps) {
