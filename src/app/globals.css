@@ -1323,8 +1323,21 @@ p {
 }
 
 @media (max-width: 768px) {
-  .topbar__meta {
+  .topbar {
+    font-size: 0.72rem;
+  }
+  /* The hours/city items hide on mobile, so their group is empty —
+     drop it and spread phone (left) + email (right) across the full bar. */
+  .topbar__inner {
+    justify-content: center;
+  }
+  .topbar__inner > .topbar__group:first-child {
     display: none;
+  }
+  .topbar__inner > .topbar__group:last-child {
+    width: 100%;
+    gap: 0.7rem;
+    justify-content: space-between;
   }
   .menu,
   .nav__cta .btn {
