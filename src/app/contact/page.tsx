@@ -93,8 +93,18 @@ export default function ContactPage() {
                     <PinIcon />
                   </span>
                   <div>
-                    <h4>Address</h4>
+                    <h4>Registered Office</h4>
                     <p>{company.address.full}</p>
+                  </div>
+                </div>
+
+                <div className="contact-detail-row">
+                  <span className="ico">
+                    <PinIcon />
+                  </span>
+                  <div>
+                    <h4>Manufacturing Unit</h4>
+                    <p>{company.manufacturingAddress.full}</p>
                   </div>
                 </div>
 

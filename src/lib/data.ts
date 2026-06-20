@@ -7,9 +7,9 @@ export const siteUrl = "https://parasnath-textile.vercel.app";
 export const company = {
   name: "Parasnath Textile",
   shortName: "Parasnath",
-  tagline: "Engaged in Fabric Whole Selling",
+  tagline: "Engaged in Fabric Manufacturing and Wholeselling",
   description:
-    "Parasnath Textile is a trusted fabric wholesaler and trader based in Shahdara, North East Delhi. We supply premium cotton, suiting, shirting, polyester blends, denim and designer fabrics to manufacturers, tailors and retailers across India at honest wholesale rates.",
+    "Parasnath Textile is a trusted fabric manufacturer and wholesaler based in Shahdara, North East Delhi. We manufacture and supply premium cotton, suiting, shirting, polyester blends, denim and designer fabrics to tailors, retailers and bulk buyers across India at honest wholesale rates.",
   address: {
     line1: "29/107, Vishwas Nagar, Shahdara",
     line2: "North East Delhi - 110032",
@@ -20,6 +20,18 @@ export const company = {
     locality: "Vishwas Nagar, Shahdara",
     region: "Delhi",
     postalCode: "110032",
+    country: "IN",
+  },
+  manufacturingAddress: {
+    line1: "D-18, Nagina Road, Industrial Area",
+    line2: "Bijnor, Uttar Pradesh - 246701",
+    full: "D-18, Nagina Road, Industrial Area, Bijnor, Uttar Pradesh - 246701",
+    city: "Bijnor",
+    state: "Uttar Pradesh",
+    streetAddress: "D-18, Nagina Road, Industrial Area",
+    locality: "Bijnor",
+    region: "Uttar Pradesh",
+    postalCode: "246701",
     country: "IN",
   },
   geo: { latitude: 28.6701, longitude: 77.2863 },

@@ -16,12 +16,12 @@ export function Footer() {
                 <span className="brand__name" style={{ color: "#fff" }}>
                   Parasnath<span style={{ color: "#c9a227" }}> Textile</span>
                 </span>
-                <span className="brand__tag">Fabric Wholesale</span>
+                <span className="brand__tag">Fabric Manufacturing & Wholesale</span>
               </span>
             </span>
             <p>
-              {company.tagline}. A trusted wholesaler and trader of premium
-              fabrics, supplying manufacturers, tailors and retailers across
+              {company.tagline}. A trusted manufacturer and wholesaler of premium
+              fabrics, supplying tailors, retailers and bulk buyers across
               India.
             </p>
           </div>
@@ -64,9 +64,19 @@ export function Footer() {
               ))}
               <span style={{ display: "inline-flex", alignItems: "flex-start", gap: "0.6rem" }}>
                 <PinIcon style={{ width: 17, height: 17, color: "#d4af37", flexShrink: 0, marginTop: 3 }} />
-                {company.address.full}
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.2rem" }}>
+                  <span style={{ fontSize: "0.85em", color: "#d4af37", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>Registered Office</span>
+                  {company.address.full}
+                </div>
               </span>
               <span style={{ display: "inline-flex", alignItems: "flex-start", gap: "0.6rem" }}>
+                <PinIcon style={{ width: 17, height: 17, color: "#d4af37", flexShrink: 0, marginTop: 3 }} />
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.2rem" }}>
+                  <span style={{ fontSize: "0.85em", color: "#d4af37", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>Manufacturing Unit</span>
+                  {company.manufacturingAddress.full}
+                </div>
+              </span>
+              <span style={{ display: "inline-flex", alignItems: "flex-start", gap: "0.6rem", marginTop: "0.5rem" }}>
                 <ClockIcon style={{ width: 17, height: 17, color: "#d4af37", flexShrink: 0, marginTop: 3 }} />
                 {company.hours}
               </span>
@@ -78,7 +88,7 @@ export function Footer() {
           <span>
             © <Year /> {company.name}. All rights reserved.
           </span>
-          <span>{company.address.full}</span>
+          <span>Registered Office: {company.address.full}</span>
         </div>
       </div>
     </footer>

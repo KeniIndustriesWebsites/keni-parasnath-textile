@@ -19,7 +19,7 @@ export default function AboutPage() {
         crumb="About"
         eyebrow="Our Story"
         title="Built on trust, fair pricing & consistent quality"
-        lead={`${company.name} is a fabric wholesaler and trader based in North East Delhi, dedicated to supplying the garment trade with dependable, mill-direct fabrics at honest wholesale rates.`}
+        lead={`${company.name} is a fabric manufacturer and wholesaler based in North East Delhi, dedicated to supplying the garment trade with dependable fabrics at honest wholesale rates.`}
       />
 
       {/* Story */}
@@ -115,6 +115,35 @@ export default function AboutPage() {
                 </Reveal>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Manufacturing Process */}
+      <section className="section bg-light" style={{ backgroundColor: "#f8f9fa", padding: "5rem 0" }}>
+        <div className="container">
+          <SectionHeading
+            center
+            eyebrow="How It's Made"
+            title="Our Manufacturing Process"
+          />
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '2rem', marginTop: '3rem' }}>
+            <div className="process-card" style={{ background: '#fff', padding: '1.5rem', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
+              <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: '#0a1f44' }}>1. Yarn Sourcing</h3>
+              <p style={{ color: '#4a5568', lineHeight: 1.6, fontSize: "0.95rem", margin: 0 }}>We begin by carefully selecting high-quality yarn that meets our strict standards for strength and texture.</p>
+            </div>
+            <div className="process-card" style={{ background: '#fff', padding: '1.5rem', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
+              <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: '#0a1f44' }}>2. Weaving</h3>
+              <p style={{ color: '#4a5568', lineHeight: 1.6, fontSize: "0.95rem", margin: 0 }}>Our modest but highly efficient looms weave the yarn into consistent fabric, closely monitored for quality.</p>
+            </div>
+            <div className="process-card" style={{ background: '#fff', padding: '1.5rem', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
+              <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: '#0a1f44' }}>3. Dyeing & Finishing</h3>
+              <p style={{ color: '#4a5568', lineHeight: 1.6, fontSize: "0.95rem", margin: 0 }}>The fabric undergoes careful dyeing for lasting color, followed by finishing to ensure a smooth, premium hand-feel.</p>
+            </div>
+            <div className="process-card" style={{ background: '#fff', padding: '1.5rem', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
+              <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: '#0a1f44' }}>4. Quality Check</h3>
+              <p style={{ color: '#4a5568', lineHeight: 1.6, fontSize: "0.95rem", margin: 0 }}>Every roll is manually inspected for GSM, color-fastness, and weave consistency before reaching our warehouse.</p>
+            </div>
           </div>
         </div>
       </section>

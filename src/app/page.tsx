@@ -27,7 +27,7 @@ export default function HomePage() {
           <div>
             <span className="hero__eyebrow">
               <span className="dot" />
-              Fabric Wholesaler &amp; Trader · Delhi
+              Fabric Manufacturer &amp; Wholesaler · Delhi
             </span>
             <h1>
               Premium Fabrics at <span className="accent">Honest Wholesale</span>{" "}
@@ -80,8 +80,8 @@ export default function HomePage() {
           <div>
             <SectionHeading
               eyebrow="Who We Are"
-              title="Your dependable partner in fabric wholesale"
-              lead="From our base in Vishwas Nagar, Shahdara, we have supplied the Delhi garment trade with reliable, mill-direct fabrics. We grow with our clients — many have been with us for years."
+              title="Your dependable partner in fabric manufacturing and wholesale"
+              lead="From our base in Vishwas Nagar, Shahdara, we have supplied the Delhi garment trade with reliable, high-quality fabrics. We grow with our clients — many have been with us for years."
             />
             <div className="feature-list">
               {[

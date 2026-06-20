@@ -177,10 +177,10 @@ p {
 }
 
 .section {
-  padding: clamp(4rem, 9vw, 7rem) 0;
+  padding: clamp(3rem, 6vw, 5rem) 0;
 }
 .section--tight {
-  padding: clamp(3rem, 6vw, 4.5rem) 0;
+  padding: clamp(2rem, 4vw, 3rem) 0;
 }
 
 .bg-navy {
@@ -602,7 +602,7 @@ p {
 .media-card {
   background: linear-gradient(150deg, var(--navy-800), var(--navy-600));
   border-radius: var(--r-lg);
-  padding: clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
   position: relative;
   overflow: hidden;
   min-height: 360px;
@@ -685,7 +685,7 @@ p {
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  padding: 2rem 1.8rem;
+  padding: 1.5rem;
   transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease),
     border-color 0.35s;
   position: relative;
@@ -796,7 +796,7 @@ p {
   gap: 1.6rem;
 }
 .value-card {
-  padding: 2.2rem 1.9rem;
+  padding: 1.5rem;
   border-radius: var(--r-lg);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(212, 175, 55, 0.25);
@@ -835,7 +835,7 @@ p {
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  padding: 2rem 1.6rem;
+  padding: 1.5rem;
   position: relative;
   counter-increment: step;
 }
@@ -868,7 +868,7 @@ p {
   background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
   color: var(--white);
   border-radius: var(--r-lg);
-  padding: clamp(2.5rem, 6vw, 4.5rem);
+  padding: clamp(2rem, 4vw, 3rem);
   text-align: center;
   overflow: hidden;
 }
@@ -974,7 +974,7 @@ p {
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  padding: 2.2rem 1.8rem;
+  padding: 1.5rem;
   text-align: center;
   transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }

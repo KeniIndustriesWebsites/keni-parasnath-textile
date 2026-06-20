@@ -65,7 +65,7 @@ export function Header() {
               <span className="brand__name">
                 Parasnath<span> Textile</span>
               </span>
-              <span className="brand__tag">Fabric Wholesale</span>
+              <span className="brand__tag">Fabric Manufacturing & Wholesale</span>
             </span>
           </span>
         </Link>
